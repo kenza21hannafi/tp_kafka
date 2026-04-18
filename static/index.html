@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Microservices Demo</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        width: 350px;
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    input {
+        width: 80%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    pre {
+        margin-top: 20px;
+        background: #f0f0f0;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: left;
+        max-height: 250px;
+        overflow-y: auto;
+        font-size: 13px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Microservices Kafka Demo</h2>
+
+<input type="number" id="userId" value="1" min="1" placeholder="Enter User ID">
+
+<br>
+
+<button onclick="loadData()">Load Data</button>
+
+<pre id="result">Result will appear here...</pre>
+
+</div>
+
+<script>
+
+async function loadData() {
+    const userId = document.getElementById('userId').value;
+
+    try {
+        const response = await fetch(`http://localhost:8002/api/users/${userId}`);
+
+        if (!response.ok) {
+            throw new Error("Server error");
+        }
+
+        const data = await response.json();
+
+        document.getElementById('result').textContent =
+            JSON.stringify(data, null, 2);
+
+    } catch (error) {
+        document.getElementById('result').textContent =
+            "Error: " + error.message;
+    }
+}
+
+</script>
+
+</body>
+</html>
